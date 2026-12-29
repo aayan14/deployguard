@@ -14,7 +14,11 @@ The first supported environment is Windows 11 with WSL Ubuntu and Docker Desktop
 
 ## Development status
 
-DeployGuard is in early development. The capabilities described above are planned and have yet to be implemented. Acceptance testing is pending.
+Architecture planning and human documentation review are complete. The product owner approved DG-P07 as the technical Plan baseline in DG-P07-R1. Build requires separate task-specific authorization. The first recommended Build task is DG-B03, filesystem and parser feasibility. All feasibility experiments, implementation, acceptance tests and release gates remain pending.
+
+The design uses one native Go executable in WSL Ubuntu. Go's standard HTTP server will serve embedded HTML, CSS and vanilla JavaScript to a Windows browser over IPv4 loopback. Investigations stay in memory. Configuration resolution runs independently of Docker observation. The preferred Docker Go SDK and compose-go integrations require compatibility, security and privacy verification before adoption.
+
+## Project documentation
 
 - [Problem statement](docs/product/problem-statement.md)
 - [Target users and stories](docs/product/user-stories.md)
@@ -23,4 +27,7 @@ DeployGuard is in early development. The capabilities described above are planne
 - [Requirements](docs/product/requirements.md)
 - [Acceptance criteria](docs/product/acceptance-criteria.md)
 - [Product direction decision](docs/decisions/001-product-direction.md)
+- [System architecture and technical decisions](docs/architecture/system.md)
+- [Build roadmap and review checkpoints](docs/plan/build-roadmap.md)
+- [Verification plan](docs/testing/verification.md) and [requirements coverage](docs/testing/traceability.md)
 - [Lifecycle evidence](docs/codex-evidence/evidence-index.md)

@@ -12,11 +12,20 @@
 | DG-U06 | Consolidated the owner-approved baseline in workspace documentation | [Understand summary](01-understand.md), [Model usage](model-usage.md) |
 | DG-U06-R1 | The product owner directed the removal of private planning information from repository documentation | [Understand summary](01-understand.md) |
 
+## Plan stage
+
+The [Plan evidence record](02-plan.md) covers DG-P01 through DG-P07 and the review follow-ups, including DG-P07-R1. Architecture planning and human documentation review are complete. The product owner approved DG-P07 as the technical Plan baseline. DG-B03 is the first recommended Build task and requires separate task-specific authorization. All feasibility experiments, implementation, acceptance tests and release gates remain pending.
+
+| Record | Evidence |
+|---|---|
+| Decisions and conditions | [Architecture index](../architecture/system.md), [developer observation](../architecture/integration.md#dg-p02-v1-environment-reference) |
+| Build and verification assignments | [Roadmap](../plan/build-roadmap.md), [experiments](../testing/verification.md), [coverage and open gates](../testing/traceability.md) |
+| Attribution | [Model usage](model-usage.md) |
+
 ## Future stages
 
 | Stage | Evidence to add when available | Status |
 |---|---|---|
-| Plan | Approved technical decisions, support assumptions and scope checkpoints | Pending |
 | Build | Implementation references, actual changes and open limitations | Pending |
 | Test | Fixture setup, versions, observed results and failures | Pending |
 | Review | Findings, decisions and verification of corrections | Pending |
@@ -24,4 +33,4 @@
 | Ship | Release version, artifacts and submission record | Pending |
 | Automate | Repeatable validation and observed runs | Pending |
 
-For each actual record, capture task ID, source or artifact link, performed action, observed outcome and human decision if applicable. Add session and model metadata when available. The required session-history PDF is a separate submission artifact. Its export and final location require confirmation.
+For each actual record, capture task ID, source or artifact link, performed action, observed outcome and human decision if applicable. Add session and model metadata when available. The required complete session-history PDF is a separate submission artifact. Investigate export during early Build. Its mechanism and final location remain unverified.

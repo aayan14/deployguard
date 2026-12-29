@@ -1,0 +1,60 @@
+# Build roadmap
+
+**DG-P06, consolidated in DG-P07.** All tasks and milestones are pending. Human review of the Plan handoff and explicit Build authorization come first. Areas below bound future work when assigned. This document grants no implementation, fixture lifecycle, dependency installation, commit or push authority.
+
+Follow the [system boundaries](../architecture/system.md), [verification plan](../testing/verification.md) and [coverage matrix](../testing/traceability.md). Short B-numbers in dependencies refer to the corresponding DG-B task. Each row is one proposed commit boundary including its focused tests and sanitized evidence. Split a change for independent review if it crosses a security or dependency decision.
+
+## Feasibility first
+
+Priority is **DG-B03 → DG-B04 → DG-B02 → DG-B01**. Start B04 with the confined Compose path and synthetic privacy controls. Leave Docker-specific EXP-10 evidence open until B02 supplies reviewed observations. Finish that portion after B02. Browser-specific confirmation uses B01 and later B17. Track the results separately so each adoption decision depends on evidence for its own path. Never make B02 wait for completion of B04. Independent work can proceed when authorized without treating pending evidence as success.
+
+| Task and suggested commit | Dependencies and bounded deliverable | Required verification and human completion check |
+|---|---|---|
+| **DG-B03** · Evaluate filesystem and parser limits | Authorized isolated `test/experiments/` project fixtures and candidate modules. Establish restricted read and termination strategy. FR-001, FR-006–008, FR-021, NFR-SEC-04 | EXP-05–06. Review access events, replacement, special-file safety and held permits after cancellation on proposed WSL storage. Require demonstrable confinement and resource bounds before integration. |
+| **DG-B04** · Compare Compose fidelity and disclosure | B03 for controlled resolution, B02 for Docker-specific privacy. Add isolated compatibility comparisons and canaries. FR-006–009, FR-011, FR-015, NFR-PRV-01–05 | EXP-04 and EXP-10. Compare installed CLI results and inspect sanitized outputs including uncertain aliases. Close only after the relevant adapter evidence and a recorded adoption or blocking decision. |
+| **DG-B02** · Evaluate restricted Docker observation | Authorized fake endpoints and isolated candidate SDK module, then identified live fixtures. FR-002, FR-005, FR-010–016, NFR-SEC-01, NFR-SEC-04, NFR-SEC-06 | Record EXP-03 before live access, exercise EXP-02 pre-dial policy before EXP-01 live negotiation, then corroborate identity. Human compares developer-terminal results, exact operation inventory and API 1.43 compatibility. |
+| **DG-B01** · Evaluate WSL and page isolation | Independent synthetic HTTP harness and browser origins in `test/experiments/`, no privileged integrations. FR-004, FR-020–021, NFR-SEC-02–03 | EXP-07–09. Demonstrate local browser access, external denial and independently usable original and duplicate tabs. Record any browser or platform blocker. |
+
+**Checkpoint A.** Record evidence and a human decision for each candidate. A blocked experiment may finish with a documented failure, but its affected production path stays blocked. Before adoption review exact versions, dependency and transitive changes, Go and API compatibility, security advisories, provenance, maintenance and licensing. Reproduce against DG-P02-V1 or explain differing environments. Never silently upgrade the workstation. Do not copy experiment manifests into production. Verify [each experiment module separately](../testing/verification.md#module-coverage).
+
+## Production increments
+
+Area names refer to [the proposed layout](../architecture/system.md#proposed-repository-layout-and-dependency-direction). Use test doubles only in tests. While a dependency is pending, independent domain work may use synthetic values. Keep unavailable capabilities explicitly unavailable.
+
+| Task and suggested commit | Dependencies, area and deliverable | Verification and definition of done |
+|---|---|---|
+| **DG-B05** · Serve the Engine-independent dashboard | B01 browser decision. Production module, `cmd/deployguard` and `web`. Loopback listener, protected shell, sessions, assets, bootstrap and orderly shutdown. FR-004, FR-020, NFR-SEC-02–03 | HTTP admission, expiry and session tests. Human opens the protected shell in Windows with Engine unavailable and verifies empty selection. **M1** |
+| **DG-B06** · Define diagnostic evidence and findings | B05 module and applicable B04 privacy decisions. `diagnostic` typed facts, scoped completeness, snapshot ownership, aliases, classifications and summaries. FR-017–019, FR-022 | Table cases and IMM family. Review zero versus unknown, nested copies, ordering and counts. Synthetic inputs yield stable safe results without integrations. |
+| **DG-B07** · Authorize local inputs | B03, B05. `project` and selection controls in `web`. Trusted roots, opaque references, bounded fresh snapshots. FR-001–002, FR-008, FR-021 | Filesystem fixtures and replacement races. Human compares a permitted read to a denied alternative and verifies no special-object consumption or boundary expansion. |
+| **DG-B08** · Coordinate investigation requests | B05–B07. `investigation` and `web`. Selection and investigation handlers, fake-adapter tests, strict requests, page ordering, permits and safe envelopes. FR-003–005, FR-017–022 | HTTP and REF cases, out-of-order completion and blocked cancellation. Review partial results versus transport errors. All three operations isolate current authorized state. |
+| **DG-B09** · Resolve authorized Compose inputs | B04 resolver approval, B06–B08. `compose`, `diagnostic`, coordinator and minimal web presentation. DG-ENV-001 and DG-CFG-001–003 for identity, variables, active model and limitations. FR-001–002, FR-006–008, FR-018–020 | Repeat EXP-04–06 and privacy controls on production adapter. Human resolves valid, missing-variable and externally corrected variants without Engine. Safe findings reach the page. **M2** |
+| **DG-B10** · Detect conflicting declarations | B06, B09. `diagnostic` binding functions and DG-CFG-004–005, including same-service requests and explicit names. FR-008–009, FR-011 | DUP and PORT cases. Review clean, equivalent and conflicting variants without Engine. Detect seeded supported overlaps exactly once. Extends M2. |
+| **DG-B11** · Verify target and connectivity | B02 observer approval, B06, B08. `docker` client, transport and target, focused web status. DG-ENV-002–003. FR-002, FR-004–005, FR-008 | Recorder, API negotiation, rejection, denial and recovery tests. Compare target with the normal WSL terminal. No silent substitution or loss of dashboard access. |
+| **DG-B12** · Collect bounded Docker observations | B11, B04 Docker privacy outcome. `docker` and coordinator. All-state discovery, ID inspection, restricted projection, limits and coverage. FR-010–017 | Controlled and opt-in live inspection, privacy and operation recording. Compare active versus configured bindings, stopped names, missing instances and health. Safe observations reach the domain. **M3** |
+| **DG-B13** · Correlate services and owners | B06 for pure logic, B09 and B12 for wiring. `diagnostic` and intent guard. DG-ENV-004, DG-PRE-003 and DG-RUN-001. FR-003, FR-012–013, FR-017 | OWN and ASC cases. Review the same facts under both intents and ambiguous controls. Association, actual ownership and incomplete evidence remain distinct. |
+| **DG-B14** · Deliver ownership-aware preflight | B10–B13. `diagnostic`, coordinator and `web`. DG-PRE-001–002, explicit intent, scoped results and guidance. FR-003, FR-009–012, FR-018–022 | Walk through S08–S16 and clean controls. Confirm ordinary-update pass, initial advisory, unrelated blockers and stopped names. No false blockers in implemented controls. **M4** |
+| **DG-B15** · Explain state, exits and health | B12–B13. `diagnostic`, coordinator and safe runtime service rows. DG-RUN-002–004 and relevant DG-RUN-006 logic. FR-013–015, FR-017–020 | RUN cases and S19–S23. Human checks zero exit, restart, missing instance and probe variants. Preserve metadata limits and avoid speculative causes. |
+| **DG-B16** · Compare runtime publications | B10, B12–B13, B15. `diagnostic` and evidence presentation. DG-RUN-005 and remaining DG-RUN-006 cases. FR-016–019, FR-022 | MAP cases and S16–S18, S23. Show expected 8080 and observed 8081 as WARN/ADVISORY, then verify external correction. No inference from insufficient evidence. **M5** |
+| **DG-B17** · Complete accessible workflows | B14–B16. `web` assets, overview, context, findings, manual recovery and browser tests. FR-018–022, NFR-USA-01–06, NFR-SEC-05 | Human completes both workflows within two actions after selection, including keyboard use at 1366 × 768. Verify hostile text, duplicate tabs, stale results and visible coverage. **M6** |
+| **DG-B18** · Prepare a reproducible Test candidate | All preceding applicable outcomes. Harden existing boundaries, limits and shutdown. Review manifests, regression harnesses, packaging procedure and verification inventory. FR-004, FR-021–022 and all NFR groups | Run authorized race, cancellation, resource, repeatability and candidate smoke checks. Human launches the packaged candidate, reviews unresolved items and confirms formal Test readiness. **M7** |
+
+## Milestones and human review
+
+| Milestone | Demonstrable capability | Review before relying on it |
+|---|---|---|
+| M1 | Engine-off dashboard | Browser exposure and independent sessions |
+| M2 | Configuration assessment without Docker | Resolver parity, confinement and privacy |
+| M3 | Verified Docker observation | Identity, allowlist and safe projection |
+| M4 | Ownership-aware preflight | **Checkpoint B.** Compare both intents, confirmed conflicts, same-service duplicates, no-mutation and clean controls. |
+| M5 | Runtime investigation | State, probe limits, advisory semantics and evidence uncertainty |
+| M6 | Complete browser workflow | External correction, refresh, accessibility and failure recovery |
+| M7 | Reproducible Build candidate | Dependency inventory, outstanding verification and handoff |
+
+## Engineering discipline and handoff
+
+- Give Codex a bounded objective, permitted paths, relevant decisions, IDs, negative controls, allowed checks, fixture ownership, expected evidence and Git authority. Use higher reasoning effort for ambiguous security, correlation or concurrency work, moderate effort for established features and lighter settings for routine edits as available. These are recommendations only. Preserve [actual usage distinctions](../codex-evidence/model-usage.md).
+- Review generated code against boundaries and failure cases. Inspect status, changed paths, working and staged diffs, new files, dependency changes, whitespace and sensitive output. Preserve failures, fixes and reruns. Commit or push only when authorized. No broad rewrites or unrelated cleanup.
+- Preserve complete conversation history including corrections. Investigate the required PDF export mechanism during early Build and confirm coverage, readability and destination with the owner. The [Plan evidence](../codex-evidence/02-plan.md) is a curated index.
+- Begin only after Plan handoff review and applicable authorization. Confirm workspace state, permitted experiments, fixture isolation and the developer-terminal verification route. Do not require live Docker for independent work.
+- Complete Build with reviewed integration decisions, implemented P0/P1 paths, supported security boundaries, focused regression evidence, a reproducible candidate and explicit pending verification. A critical unresolved implementation defect blocks the affected capability.
+- **Test** executes formal acceptance and measurements. **Review** examines defects, corrections and regressions. **Document** completes reviewed installation and operating guidance. **Ship** verifies and distributes authorized artifacts. **Automate** establishes repeatable repository workflows. No milestone here grants release approval.
